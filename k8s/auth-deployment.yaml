@@ -15,12 +15,13 @@ spec:
       containers:
         - name: auth-service
           image: ghcr.io/shubha-9051/auth-service:latest
-
           ports:
             - containerPort: 5000
           env:
             - name: MONGO_URI
               value: "mongodb://mongodb-service:27017/user_auth"
+            - name: PORT
+              value: "5000"
 
       imagePullSecrets:
         - name: ghcr-secret

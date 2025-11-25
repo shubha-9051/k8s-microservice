@@ -21,6 +21,8 @@ spec:
           env:
             - name: MONGO_URI
               value: "mongodb://mongodb-service:27017/orders_db"
+            - name: PORT
+              value: "5002"
             - name: AUTH_URL
               value: "http://auth-service:5000"
             - name: PRODUCT_URL

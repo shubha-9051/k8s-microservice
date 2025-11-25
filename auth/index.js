@@ -7,7 +7,7 @@ const jwt = require("jsonwebtoken");
 
 // Creating an Express application instance
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 const JWT_SECRET = "your-secret-key"; // Define the JWT secret
 
 // Connect to MongoDB database

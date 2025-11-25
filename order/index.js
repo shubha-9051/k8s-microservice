@@ -16,4 +16,5 @@ mongoose
 // Routes
 app.use("/orders", orderRoutes);
 
-app.listen(5002, () => console.log("✅ Order Service running on port 5002"));
+const PORT = process.env.PORT || 5002;
+app.listen(PORT, () => console.log(`✅ Order Service running on port ${PORT}`));

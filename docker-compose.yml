@@ -45,6 +45,8 @@ services:
       - "5002:5002"
     environment:
       - MONGO_URI=mongodb://mongodb:27017/orders_db
+      - AUTH_URL=http://auth-service:5000
+      - PRODUCT_URL=http://product-service:5001
     depends_on:
       - mongodb
       - auth-service

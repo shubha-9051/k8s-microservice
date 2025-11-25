@@ -14,7 +14,8 @@ const verifyTokenWithAuthService = async (req, res, next) => {
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
 
     // Call Auth Service /verify endpoint
-    const response = await axios.post('http://localhost:3000/api/verify', { token });
+    const authServiceUrl = process.env.AUTH_URL || 'http://localhost:5000';
+    const response = await axios.post(`${authServiceUrl}/api/verify`, { token });
 
     if (!response.data.valid) {
       return res.status(401).json({ error: 'Unauthorized' });
@@ -36,8 +37,10 @@ router.post('/', verifyTokenWithAuthService, async (req, res) => {
     let total = 0;
     let orderItems = [];
 
+    const productServiceUrl = process.env.PRODUCT_URL || 'http://localhost:5001';
+
     for (const item of items) {
-      const productRes = await axios.get(`http://localhost:5001/products/${item.productId}`);
+      const productRes = await axios.get(`${productServiceUrl}/products/${item.productId}`);
       const product = productRes.data;
 
       if (product.stock < item.qty) {
@@ -49,7 +52,7 @@ router.post('/', verifyTokenWithAuthService, async (req, res) => {
     }
 
     for (const item of items) {
-      await axios.put(`http://localhost:5001/products/${item.productId}/stock`, {
+      await axios.put(`${productServiceUrl}/products/${item.productId}/stock`, {
         reduce_by: item.qty
       });
     }
