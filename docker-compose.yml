@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - backend
+
+  auth-service:
+    build: ./auth
+    image: auth_image:latest
+    container_name: auth-service
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/user_auth
+    depends_on:
+      - mongodb
+    networks:
+      - backend
+
+  product-service:
+    build: ./product
+    image: product_image:latest
+    container_name: product-service
+    ports:
+      - "5001:5001"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/product_db
+    depends_on:
+      - mongodb
+    networks:
+      - backend
+
+  order-service:
+    build: ./order
+    image: order_image:latest
+    container_name: order-service
+    ports:
+      - "5002:5002"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/orders_db
+    depends_on:
+      - mongodb
+      - auth-service
+      - product-service
+    networks:
+      - backend
+
+volumes:
+  mongo_data:
+
+networks:
+  backend:

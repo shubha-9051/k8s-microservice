@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: ghcr.io/shubha-9051/order_image:latest
+          ports:
+            - containerPort: 5002
+          env:
+            - name: MONGO_URI
+              value: "mongodb://mongodb-service:27017/orders_db"
+            - name: AUTH_URL
+              value: "http://auth-service:5000"
+            - name: PRODUCT_URL
+              value: "http://product-service:5001"
