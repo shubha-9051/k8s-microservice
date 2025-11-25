@@ -15,8 +15,7 @@ spec:
       containers:
         - name: order-service
           image: ghcr.io/shubha-9051/order-service:latest
-      imagePullSecrets:
-        - name: ghcr-secret
+
           ports:
             - containerPort: 5002
           env:
@@ -26,3 +25,5 @@ spec:
               value: "http://auth-service:5000"
             - name: PRODUCT_URL
               value: "http://product-service:5001"
+      imagePullSecrets:
+        - name: ghcr-secret
