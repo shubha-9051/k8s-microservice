@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: product-service
-          image: ghcr.io/shubha-9051/product_image:latest
+          image: ghcr.io/shubha-9051/product-service:latest
           ports:
             - containerPort: 5001
           env:

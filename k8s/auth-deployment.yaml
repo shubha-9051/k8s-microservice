@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: auth-service
-          image: ghcr.io/shubha-9051/auth_image:latest
+          image: ghcr.io/shubha-9051/auth-service:latest
           ports:
             - containerPort: 5000
           env:

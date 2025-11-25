@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: ghcr.io/shubha-9051/order_image:latest
+          image: ghcr.io/shubha-9051/order-service:latest
           ports:
             - containerPort: 5002
           env:
