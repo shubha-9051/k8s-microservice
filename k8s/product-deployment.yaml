@@ -15,6 +15,8 @@ spec:
       containers:
         - name: product-service
           image: ghcr.io/shubha-9051/product-service:latest
+      imagePullSecrets:
+        - name: ghcr-secret
           ports:
             - containerPort: 5001
           env:
